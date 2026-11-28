@@ -7,11 +7,11 @@ from pydantic import BaseModel
 
 # Cargar los modelos entrenados
 modelo_combustible = joblib.load(
-    "/content/drive/MyDrive/vehiculos/Models/modelo_combustible.pkl"
+    BASE_DIR / "modelo_combustible.pkl"
 )
 
 modelo_rendimiento = joblib.load(
-    "/content/drive/MyDrive/vehiculos/Models/modelo_rendimiento.pkl"
+    BASE_DIR / "modelo_rendimiento.pkl"
 )
 
 # Crear la aplicación
