@@ -1,11 +1,14 @@
 
 import joblib
 import pandas as pd
-
+from pathlib import Path
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-# Cargar los modelos entrenados
+# Definir la carpeta donde se encuentra main.py
+BASE_DIR = Path(__file__).resolve().parent
+
+# Cargar modelos
 modelo_combustible = joblib.load(
     BASE_DIR / "modelo_combustible.pkl"
 )
@@ -14,21 +17,17 @@ modelo_rendimiento = joblib.load(
     BASE_DIR / "modelo_rendimiento.pkl"
 )
 
-# Crear la aplicación
 app = FastAPI(
     title="Vehicle Explorer API",
     description="API para consultar información y estimaciones de vehículos",
     version="1.0.0"
 )
 
-# Definir los datos que recibirá la API
 class Vehiculo(BaseModel):
     marca: str
     modelo: str
     anio: int
 
-
-# Ruta principal
 @app.get("/")
 def inicio():
     return {
@@ -36,29 +35,29 @@ def inicio():
         "estado": "API funcionando correctamente"
     }
 
-
-# Ruta para consultar vehículos
 @app.post("/consultar")
 def consultar_vehiculo(vehiculo: Vehiculo):
 
-    # Preparar los datos para los modelos
     datos = pd.DataFrame({
         "Make": [vehiculo.marca],
         "Model": [vehiculo.modelo],
         "Year": [vehiculo.anio]
     })
 
-    # Predecir tipo de combustible
     combustible = modelo_combustible.predict(datos)[0]
 
-    # Predecir rendimiento
-    rendimiento = modelo_rendimiento.predict(datos)[0]
+    if combustible in ["Gasoline", "Diesel"]:
+        rendimiento = modelo_rendimiento.predict(datos)[0]
+        rendimiento = round(float(rendimiento), 2)
+        unidad = "km/L"
+    else:
+        rendimiento = None
+        unidad = None
 
-    # Construir respuesta
     return {
         "vehiculo": f"{vehiculo.marca} {vehiculo.modelo} {vehiculo.anio}",
         "tipo_combustible_estimado": combustible,
-        "rendimiento_ciudad_estimado": round(float(rendimiento), 2),
-        "unidad": "km/L",
-        "fuente_rendimiento": "Predicción de Machine Learning"
+        "rendimiento_ciudad_estimado": rendimiento,
+        "unidad": unidad,
+        "fuente": "Predicción de Machine Learning"
     }
