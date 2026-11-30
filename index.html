@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Elige tu vehiculo | Predicciones con AI (regresion)</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">VE</span>
+            <span>Vehiculos AI</span>
+        </div>
+
+        <span class="header-label">AI - ML- Kaggle Dataset </span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <h1>Descubre las caracteristicas del vehiculo para poder escoger la mejor opcion</h1>
+
+            <p class="hero-description">
+                Descubre el tipo de combustion de un vehiculo y su rendimiento usando modelos de ML.
+            </p>
+        </section>
+
+        <section class="prediction-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Informacion del vehiculo</h2>
+                    <p>Escribe los detalles</p>
+                </div>
+
+                <span class="step-number">01</span>
+            </div>
+
+            <form id="vehicle-form">
+
+                <div class="form-group">
+                    <label for="make">Marca</label>
+                    <input
+                        type="text"
+                        id="make"
+                        placeholder="Example: Toyota"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Modelo</label>
+                    <input
+                        type="text"
+                        id="model"
+                        placeholder="Example: Corolla"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Year</label>
+                    <input
+                        type="number"
+                        id="year"
+                        placeholder="Example: 2024"
+                        min="2015"
+                        max="2026"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="predict-button">
+                    Conoce sus características
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <p id="status-message" class="status-message">
+                Escribe la informacion del vehiculo para iniciar
+            </p>
+
+        </section>
+
+        <section class="results-section" id="results">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MACHINE LEARNING OUTPUT</p>
+                    <h2>Resultados</h2>
+                    <p>Caracteristicas estimadas de tu vehiculo</p>
+                </div>
+
+                <span class="step-number">02</span>
+            </div>
+
+            <div class="results-grid">
+
+                <article class="result-card">
+                    <div class="result-icon">⚡</div>
+
+                    <p class="result-label">Tipo de combustible (prediccion) </p>
+
+                    <h3 id="fuel-result">--</h3>
+
+                    <p class="result-description">
+                        Clasificacion identificada
+                    </p>
+                </article>
+
+                <article class="result-card">
+                    <div class="result-icon">⛽</div>
+
+                    <p class="result-label">Eficiencia en ciudad</p>
+
+                    <h3 id="efficiency-result">--</h3>
+
+                    <p class="result-description">
+                        K/l estimados
+                    </p>
+                </article>
+
+            </div>
+
+            <p class="disclaimer">
+                Predicciones estimadas usando modelos de ML vistos y conceptos vistos durante el curso. Dataset tomada de Kaggle con mas de 14000 datos, informacion recopilada de internet.
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Proyecto fase 3</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
